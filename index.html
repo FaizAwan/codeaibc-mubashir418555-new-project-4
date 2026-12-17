@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobi Social File — Shared File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span>ShareHub</span>
+  </a>
+  <nav class="header-nav" aria-label="Main">
+    <a href="#notice" class="ghost-link">Learn more</a>
+    <button class="ghost-link" id="loginBtn" type="button">Log in</button>
+    <button class="btn-primary" id="signupBtn" type="button">Sign up</button>
+  </nav>
+</header>
+
+<div class="notice" id="notice" role="note">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+    <path d="M12 8v5M12 16.5v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <p>Content is user generated and unverified. <button class="notice-link" id="learnMoreBtn" type="button">Learn more</button></p>
+</div>
+
+<main class="page">
+  <section class="file-hero">
+    <div class="file-card reveal">
+      <div class="file-head">
+        <div class="file-icon" id="fileIcon" aria-hidden="true">📄</div>
+        <div>
+          <h1 class="file-title" id="fileTitle">Mobi Social File</h1>
+          <p class="file-meta">
+            Shared by <strong>@mobi_user</strong> ·
+            <span id="fileSize">2.4 MB</span> ·
+            <time datetime="2026-11-20">Nov 20, 2026</time>
+          </p>
+        </div>
+        <span class="badge">Unverified</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Preview type">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="image">Image</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="text">Text</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="video">Video</button>
+      </div>
+
+      <div class="preview" id="preview">
+        <div class="preview-pane active" data-pane="image">
+          <div class="img-placeholder" role="img" aria-label="Demo preview of the shared image file">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="9" cy="10" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4 18l5-5 4 4 3-3 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <p>Image preview (demo placeholder)</p>
+          </div>
+        </div>
+        <div class="preview-pane" data-pane="text" hidden>
+          <pre class="text-preview">Mobi Social File
+=================
+
+This is a demo text preview. The original shared
+file lives on muse.ai and requires access to view.
+
+Replace this pane with your real file content.</pre>
+        </div>
+        <div class="preview-pane" data-pane="video" hidden>
+          <div class="video-placeholder" role="img" aria-label="Demo video placeholder">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10 9l6 3-6 3V9z" fill="currentColor"/>
+            </svg>
+            <p>Video preview unavailable (demo)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="file-actions">
+        <button class="btn-primary" id="downloadBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Download
+        </button>
+        <button class="btn-ghost" id="copyBtn" type="button">Copy link</button>
+        <button class="btn-ghost" id="reportBtn" type="button">Report file</button>
+      </div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+    </div>
+
+    <aside class="side-info reveal">
+      <h2>About this share</h2>
+      <ul class="info-list">
+        <li><span>Link</span><code>muse.ai/s/mobi-social-file…</code></li>
+        <li><span>Views</span><strong id="viewCount">128</strong></li>
+        <li><span>Expires</span><strong>Never</strong></li>
+        <li><span>Status</span><strong class="warn">Unverified content</strong></li>
+      </ul>
+      <p class="side-note">This page is a static demo recreation. Data is stored only in your browser.</p>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Demo ShareHub. Inspired by the muse.ai share page layout.</p>
+</footer>
+
+<!-- Auth modal -->
+<div class="modal-backdrop" id="authModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="modal-close" id="authClose" type="button" aria-label="Close">×</button>
+    <h2 id="authTitle">Log in or create an account</h2>
+    <form id="authForm" novalidate>
+      <label for="email">Mobile number or email</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+      <p class="field-error" id="emailError" hidden>Please enter a valid email address.</p>
+      <button class="btn-primary btn-block" type="submit" id="authSubmit">Continue</button>
+      <p class="fine-print">You may receive notifications from us by using your mobile number.</p>
+    </form>
+    <p class="auth-status" id="authStatus" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
